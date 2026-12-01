@@ -23,6 +23,6 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: reihlinstinct/gemini-pr-review/.github/workflows/review-reusable.yml@d0e3c66f4724b5fb5a6e6133aae43c8adaedf277 # v1
+    uses: reihlinstinct/gemini-pr-review/.github/workflows/review-reusable.yml@a8f8085931011f0612a853d69a7d7ee8b137ed63 # v1
     secrets:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
