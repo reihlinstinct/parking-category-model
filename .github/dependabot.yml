@@ -4,7 +4,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
-  - package-ecosystem: pip
-    directory: /
-    schedule:
-      interval: weekly
+# No pip entry on purpose. Every Python dependency is installed from a hash-locked,
+# evidenced lock under requirements/ (docs/DEPENDENCY-LOCKS.md). Dependabot can edit
+# a lock line but cannot regenerate the lock or record the evidence, so each of its
+# pip pull requests failed check_install_pins.py and could never merge. Python
+# dependency bumps go through the documented uv re-lock flow instead. Vulnerability
+# alerts and Dependabot security updates stay on for this repository.

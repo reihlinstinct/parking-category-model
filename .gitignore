@@ -25,3 +25,4 @@ dist/
 *.npy
 data/
 .coverage*
+uv.lock

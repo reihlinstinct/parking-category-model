@@ -61,8 +61,29 @@ python scripts/check_install_pins.py --write-evidence
 python scripts/check_install_pins.py
 ```
 
-Add the --upgrade option to the compile commands to move to newer releases on
-purpose. Commit the locks and the evidence file together.
+Add --upgrade to the compile commands to move everything to newer releases on
+purpose, or name one package with `--upgrade-package 'name==version'` to move only
+that one. Without either flag the pins already in the output file are kept, so a
+plain re-run of a lock that needs no floor change comes back byte-identical:
+
+```bash
+uv pip compile --universal --python-version 3.11 pyproject.toml --extra train \
+  -c requirements/core.txt -o requirements/train.txt --upgrade-package 'grpcio==1.85.3'
+```
+
+A package constrained by another cannot move past that constraint: tensorflow pins
+`h5py<3.15.0`, so h5py stays below 3.15 until tensorflow itself is upgraded. That is
+a resolver answer, not a lock oversight. Commit the locks and the evidence file
+together.
+
+### How these locks get updated
+
+Dependabot does not touch them: `.github/dependabot.yml` has no pip entry, because a
+one-line lock edit cannot carry the evidence this guard requires, and every such pull
+request failed `check_install_pins.py`. Dependency bumps arrive as a re-lock pull
+request like the one above, with the evidence recorded in the same commit.
+Vulnerability alerts stay on, so advisories still surface even though Dependabot is
+not opening pip pull requests.
 
 ## The guard
 
