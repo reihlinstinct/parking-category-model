@@ -14,12 +14,12 @@
     "requirements/dev.txt": {
       "command": "uv pip compile --universal --generate-hashes --python-version 3.11 pyproject.toml --extra dev -c requirements/core.txt -o requirements/dev.txt",
       "inputs_sha256": "ecad22f03e954b76df020c6865b579142761ccaf4e7bc0ed74227407c8efa58b",
-      "lock_sha256": "0888acd36a9495d0fe678bf97934c40c8191f3a8f6b847e7054f5e73c1f2eb14"
+      "lock_sha256": "2a2534398cbdb6dcb502cb6fbb391ee273f894a67ab7bb27891a2bedab45858c"
     },
     "requirements/train.txt": {
       "command": "uv pip compile --universal --python-version 3.11 pyproject.toml --extra train -c requirements/core.txt -o requirements/train.txt",
       "inputs_sha256": "e04bdbc9ba2bff3384c1947fa5ca7c4cf61ba28580cf0b0752659807419a774d",
-      "lock_sha256": "3326f325412b7aa1688a6c0b1429e2bdb96eef43b2b831ce86f536186a04cc0f"
+      "lock_sha256": "b283d66c326258bb7ddfbdd475c5e046e05b810689da8464438e6d4be5cb5a40"
     }
   },
   "version": 1
