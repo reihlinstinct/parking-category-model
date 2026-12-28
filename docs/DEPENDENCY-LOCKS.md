@@ -61,7 +61,7 @@ python scripts/check_install_pins.py --write-evidence
 python scripts/check_install_pins.py
 ```
 
-Add `--upgrade` to the compile commands to move everything to newer releases on
+Add --upgrade to the compile commands to move everything to newer releases on
 purpose, or name one package with `--upgrade-package 'name==version'` to move only
 that one. Without either flag the pins already in the output file are kept, so a
 plain re-run of a lock that needs no floor change comes back byte-identical:
